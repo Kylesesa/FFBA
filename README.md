@@ -26,19 +26,8 @@
 ---
 
 <p align="center">
-  <ruby><ruby><strong>Fig. 2. Sparse points on <a href="https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license">MVImgNet</a></strong><rt>
-    <a href="assets/refinement.webp" title="The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA."><picture>
-      <source media="(min-width: 768px)" srcset="assets/refinement.webp" width="47%">
-      <img src="assets/refinement.webp" width="94%" alt="A side view of the mat shows the same 175 points in two layers with VGGT-Ω and one thin band after FFBA.">
-    </picture></a>
-  </rt></ruby><rt>&nbsp;</rt></ruby>
-  &ensp;
-  <ruby><ruby><strong>Fig. 3. MVS on <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">ScanNet++</a></strong><rt>
-    <a href="assets/mvs.webp" title="We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA."><picture>
-      <source media="(min-width: 768px)" srcset="assets/mvs.webp" width="47%">
-      <img src="assets/mvs.webp" width="94%" alt="Multi-view stereo reconstruction of a painting from eight images with VGGT cameras before and after FFBA, alongside a reference scan.">
-    </picture></a>
-  </rt></ruby><rt>&nbsp;</rt></ruby>
+  <a href="assets/refinement.webp"><img src="assets/refinement.webp" width="48%" alt="Fig. 2. Sparse points on MVImgNet. The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA." title="The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA."></a>
+  <a href="assets/mvs.webp"><img src="assets/mvs.webp" width="48%" alt="Fig. 3. Multi-view stereo on ScanNet++. A painting reconstructed from eight images using VGGT cameras before and after FFBA, alongside the reference scan." title="We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA."></a>
 </p>
 
 ## Framework
@@ -169,26 +158,11 @@ The FFBA code, pretrained weights, and scene splits are for **non-commercial res
 
 ## Acknowledgements
 
-We thank the teams behind the seven [datasets](#datasets) and the following projects for sharing their work:
+We thank the [dataset providers](#datasets) and the authors of the following projects:
 
-- **Graph design:** [GASfM](https://github.com/lucasbrynte/gasfm), [GAT](https://github.com/PetarV-/GAT), and [GATv2](https://github.com/tech-srl/how_attentive_are_gats).
-- **Initial geometry:** [VGGT](https://github.com/facebookresearch/vggt), [π³ and Pi3X](https://github.com/yyfz/Pi3), and [VGGT-Ω](https://github.com/facebookresearch/vggt-omega).
-- **Multi-view tracks:** [ALIKED](https://github.com/Shiaoming/ALIKED), [LightGlue](https://github.com/cvg/LightGlue), [MAGSAC++](https://github.com/danini/magsac), and [track merging by Moulon and Monasse](https://github.com/openMVG/openMVG/blob/develop/docs/sphinx/rst/openMVG/tracks/tracks.rst).
-- **Baselines:** classical BA in [COLMAP / PyCOLMAP](https://github.com/colmap/colmap) and [EPO](https://github.com/mattiadurso/EPO).
-- **Additional experiments:** [MapAnything](https://github.com/facebookresearch/map-anything) and [DA3-Large](https://github.com/ByteDance-Seed/Depth-Anything-3) for unseen initializations, and [SALAD](https://github.com/serizba/salad) for image retrieval.
-- **Implementation:** [PyTorch](https://github.com/pytorch/pytorch), [PyTorch3D](https://github.com/facebookresearch/pytorch3d), and [OpenCV](https://github.com/opencv/opencv).
-
-<details>
-<summary>Related work cited in the paper</summary>
-
-- **Geometry and bundle adjustment:** [Multiple View Geometry](https://robots.ox.ac.uk/~vgg/hzbook/) and [Bundle Adjustment — A Modern Synthesis](https://doi.org/10.1007/3-540-44480-7_21).
-- **Feed-forward reconstruction:** [DUSt3R](https://github.com/naver/dust3r), [MASt3R](https://github.com/naver/mast3r), [Fast3R](https://github.com/facebookresearch/fast3r), and [CUT3R](https://github.com/CUT3R/CUT3R).
-- **Structure from motion:** [Photo Tourism](https://phototour.cs.washington.edu/), [GLOMAP](https://github.com/colmap/glomap), [GLUEMAP](https://github.com/colmap/gluemap), [VGGSfM](https://github.com/facebookresearch/vggsfm), [PixSfM](https://github.com/cvg/pixel-perfect-sfm), and [MASt3R-SfM](https://arxiv.org/abs/2409.19152).
-- **Bundle adjustment and refinement:** [RootBA](https://github.com/NikolausDemmel/rootba), [Power BA](https://arxiv.org/abs/2204.12834), [Matrix-Free Shared Intrinsics BA](https://doi.org/10.1109/CVPR52734.2025.02516), [BA-Net](https://arxiv.org/abs/1806.04807), [DROID-SLAM](https://github.com/princeton-vl/DROID-SLAM), and [GGPT](https://github.com/ChenYutongTHU/GGPT).
-- **Training and evaluation:** [Kendall and Gal’s work on uncertainty](https://arxiv.org/abs/1703.04977), [AdamW](https://arxiv.org/abs/1711.05101), [Umeyama alignment](https://doi.org/10.1109/34.88573), [trajectory metrics](https://jsturm.de/publications/data/sturm12iros.pdf), and [SuperGlue](https://github.com/magicleap/SuperGluePretrainedNetwork).
-
-</details>
+- **Graph design:** [GASfM](https://github.com/lucasbrynte/gasfm), [GAT](https://github.com/PetarV-/GAT), [GATv2](https://github.com/tech-srl/how_attentive_are_gats).
+- **Geometry:** [VGGT](https://github.com/facebookresearch/vggt), [π³ and Pi3X](https://github.com/yyfz/Pi3), [VGGT-Ω](https://github.com/facebookresearch/vggt-omega), [PyTorch3D](https://github.com/facebookresearch/pytorch3d).
+- **Track construction:** [ALIKED](https://github.com/Shiaoming/ALIKED), [LightGlue](https://github.com/cvg/LightGlue), [MAGSAC++](https://github.com/danini/magsac), [OpenCV](https://github.com/opencv/opencv).
+- **Evaluation:** [COLMAP / PyCOLMAP](https://github.com/colmap/colmap), [EPO](https://github.com/mattiadurso/EPO), [MapAnything](https://github.com/facebookresearch/map-anything), [DA3-Large](https://github.com/ByteDance-Seed/Depth-Anything-3), [SALAD](https://github.com/serizba/salad).
 
 We used OpenAI Codex to organize the code for release and visualize reconstructions from our trained FFBA model.
-
-**Contact:** [GitHub Issues](https://github.com/Kylesesa/FFBA/issues) · [Kylesesa@gmail.com](mailto:Kylesesa@gmail.com)
