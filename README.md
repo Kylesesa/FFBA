@@ -26,9 +26,18 @@
 ---
 
 <p align="center">
-  <a href="assets/refinement.webp"><img src="assets/refinement.webp" width="48%" alt="Fig. 2. Sparse points on MVImgNet. The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA." title="The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA."></a>
-  <a href="assets/mvs.webp"><img src="assets/mvs.webp" width="48%" alt="Fig. 3. Multi-view stereo on ScanNet++. A painting reconstructed from eight images using VGGT cameras before and after FFBA, alongside the reference scan." title="We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA."></a>
+  <a href="assets/refinement.webp"><img src="assets/refinement.webp" width="100%" alt="Side view of a mat showing two layers of sparse points before FFBA and a single thin band afterward."></a>
 </p>
+
+**Fig. 2. Sparse geometry on [MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license).** The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA.
+
+---
+
+<p align="center">
+  <a href="assets/mvs.webp"><img src="assets/mvs.webp" width="100%" alt="Two multi-view stereo reconstructions of a painting alongside the reference scan."></a>
+</p>
+
+**Fig. 3. Multi-view stereo on [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/).** We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
 
 ## Framework
 
