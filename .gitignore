@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+runs/
+results/
+prepared/
+configs/manifests/
+/scene/
+/dataset/
+*.pt
+*.pth
+*.safetensors
+!/checkpoints/ffba_e999.pt

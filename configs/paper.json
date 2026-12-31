@@ -1,0 +1,22 @@
+{
+  "stores": [
+    {
+      "name": "mvimgnet",
+      "manifest": "manifests/mvimgnet.jsonl",
+      "quota": 500,
+      "validation_samples": 512
+    },
+    {
+      "name": "dl3dv10k",
+      "manifest": "manifests/dl3dv10k.jsonl",
+      "quota": 334,
+      "validation_samples": 512
+    },
+    {
+      "name": "scannetpp",
+      "manifest": "manifests/scannetpp.jsonl",
+      "quota": 166,
+      "validation_samples": 512
+    }
+  ]
+}
