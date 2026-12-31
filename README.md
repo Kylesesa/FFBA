@@ -18,7 +18,12 @@
 </p>
 
 <p align="center">
-  <a href="assets/scenes.webp"><img src="assets/scenes.webp" width="100%" alt="VGGT camera trajectories and pose errors before and after FFBA on Meetingroom and Caterpillar."></a>
+  <a href="assets/scenes.webp">
+    <picture>
+      <source type="image/avif" srcset="assets/scenes.avif">
+      <img src="assets/scenes.webp" width="100%" alt="VGGT camera trajectories and pose errors before and after FFBA on Meetingroom and Caterpillar.">
+    </picture>
+  </a>
 </p>
 
 **Fig. 1. Camera poses on [Tanks and Temples](https://www.tanksandtemples.org/license/).** FFBA reduces VGGT’s median relative pose error by **25.6%** on Meetingroom (371 views) and **20.7%** on Caterpillar (383 views). White rings mark the same camera in both reconstructions. Cooler colors indicate smaller errors.
@@ -26,7 +31,12 @@
 ---
 
 <p align="center">
-  <a href="assets/comparison.webp"><img src="assets/comparison.webp" width="100%" alt="Left: sparse points on a mat before and after FFBA. Right: two stereo reconstructions of a painting compared with a reference scan."></a>
+  <a href="assets/comparison.webp">
+    <picture>
+      <source type="image/avif" srcset="assets/comparison.avif">
+      <img src="assets/comparison.webp" width="100%" alt="Left: sparse points on a mat before and after FFBA. Right: two stereo reconstructions of a painting compared with a reference scan.">
+    </picture>
+  </a>
 </p>
 
 **Fig. 2. Sparse geometry and multi-view stereo.** [**Left**](assets/refinement.webp) ([MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license)): The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA. [**Right**](assets/mvs.webp) ([ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/)): We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
