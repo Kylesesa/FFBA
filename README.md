@@ -26,20 +26,20 @@
 ---
 
 <p align="center">
-  <a href="assets/refinement.webp"><picture>
-    <source media="(min-width: 768px)" srcset="assets/refinement.webp" width="48%">
-    <img src="assets/refinement.webp" width="100%" alt="A side view of the mat shows two layers of sparse points merging into a thin band after FFBA.">
-  </picture></a>
-  &nbsp;
-  <a href="assets/mvs.webp"><picture>
-    <source media="(min-width: 768px)" srcset="assets/mvs.webp" width="48%">
-    <img src="assets/mvs.webp" width="100%" alt="A painting reconstructed with the original and refined cameras, shown alongside a reference scan.">
-  </picture></a>
+  <ruby><ruby><strong>Fig. 2. Sparse points on <a href="https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license">MVImgNet</a></strong><rt>
+    <a href="assets/refinement.webp" title="The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA."><picture>
+      <source media="(min-width: 768px)" srcset="assets/refinement.webp" width="47%">
+      <img src="assets/refinement.webp" width="94%" alt="A side view of the mat shows the same 175 points in two layers with VGGT-Ω and one thin band after FFBA.">
+    </picture></a>
+  </rt></ruby><rt>&nbsp;</rt></ruby>
+  &ensp;
+  <ruby><ruby><strong>Fig. 3. MVS on <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">ScanNet++</a></strong><rt>
+    <a href="assets/mvs.webp" title="We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA."><picture>
+      <source media="(min-width: 768px)" srcset="assets/mvs.webp" width="47%">
+      <img src="assets/mvs.webp" width="94%" alt="Multi-view stereo reconstruction of a painting from eight images with VGGT cameras before and after FFBA, alongside a reference scan.">
+    </picture></a>
+  </rt></ruby><rt>&nbsp;</rt></ruby>
 </p>
-
-**Fig. 2. Sparse geometry on [MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license).** The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA.
-
-**Fig. 3. Multi-view stereo on [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/).** We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
 
 ## Framework
 
