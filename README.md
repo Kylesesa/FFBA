@@ -14,34 +14,32 @@
   <a href="#ffba-as-a-gfm-backend">GFM Integration</a> ·
   <a href="#datasets">Datasets</a> ·
   <a href="#training">Training</a> ·
-  <a href="#release-note-and-contact">Contact</a>
+  <a href="#acknowledgements">Acknowledgements</a>
 </p>
 
-![VGGT and FFBA camera trajectories and pose errors on Meetingroom and Caterpillar](assets/scenes.webp)
+<p align="center">
+  <a href="assets/scenes.webp"><img src="assets/scenes.webp" width="100%" alt="VGGT camera trajectories and pose errors before and after FFBA on Meetingroom and Caterpillar."></a>
+</p>
 
 **Fig. 1. Camera poses on [Tanks and Temples](https://www.tanksandtemples.org/license/).** FFBA reduces VGGT’s median relative pose error by **25.6%** on Meetingroom (371 views) and **20.7%** on Caterpillar (383 views). White rings mark the same camera in both reconstructions. Cooler colors indicate smaller errors.
 
 ---
 
-<table align="left">
-  <tr>
-    <td width="382" valign="top">
-      <a href="assets/refinement.webp"><img src="assets/refinement.webp" alt="The camera rotates around a patch of the mat to reveal the thickness of the point cloud." width="100%"></a><br>
-      <strong>Fig. 2. Sparse geometry on <a href="https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license">MVImgNet</a>.</strong> The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA.
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="assets/refinement.webp"><picture>
+    <source media="(min-width: 768px)" srcset="assets/refinement.webp" width="48%">
+    <img src="assets/refinement.webp" width="100%" alt="A side view of the mat shows two layers of sparse points merging into a thin band after FFBA.">
+  </picture></a>
+  &nbsp;
+  <a href="assets/mvs.webp"><picture>
+    <source media="(min-width: 768px)" srcset="assets/mvs.webp" width="48%">
+    <img src="assets/mvs.webp" width="100%" alt="A painting reconstructed with the original and refined cameras, shown alongside a reference scan.">
+  </picture></a>
+</p>
 
-<table align="right">
-  <tr>
-    <td width="382" valign="top">
-      <a href="assets/mvs.webp"><img src="assets/mvs.webp" alt="The view zooms in on a painting to compare two MVS reconstructions with the reference scan." width="100%"></a><br>
-      <strong>Fig. 3. Multi-view stereo on <a href="https://scannetpp.mlsg.cit.tum.de/scannetpp/">ScanNet++</a>.</strong> We reconstruct the painting from eight images using VGGT cameras before and after FFBA.
-    </td>
-  </tr>
-</table>
+**Fig. 2. Sparse geometry on [MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license).** The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA.
 
-<br clear="both">
+**Fig. 3. Multi-view stereo on [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/).** We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
 
 ## Framework
 
@@ -49,9 +47,9 @@
 
 **Fig. 4. FFBA framework.** At inference, the network takes initial cameras, sparse 3D points, and 2D tracks. The loss and backpropagation paths are used only during training.
 
-Our [graph optimization network](ffba/model.py) builds on the heterogeneous graph in [GASfM](https://github.com/lucasbrynte/gasfm). Each 2D observation connects a camera to a 3D point, and a global node gathers information across the scene.
+Our [geometry-conditioned graph network (GCGN)](ffba/model.py) adopts the heterogeneous graph structure of [GASfM](https://github.com/lucasbrynte/gasfm). Each observation node links a camera to a 3D point. A global node gathers information across the scene.
 
-GASfM reconstructs a scene from tracks. FFBA starts from an existing reconstruction and **keeps the measured 2D coordinates fixed**. At each layer, it recomputes reprojection errors, estimates which observations to trust, and updates the cameras and 3D points.
+Each **geometric graph aggregation (GGA)** layer uses the current reprojection errors to update observation features, filters unreliable observations, and refines camera poses, focal lengths, and 3D points. The measured 2D coordinates stay fixed throughout.
 
 ## Installation
 
@@ -86,7 +84,7 @@ Use an undistorted `PINHOLE` or `SIMPLE_PINHOLE` model with at least ten tracks 
 
 ### FFBA as a GFM backend
 
-Pass the output of a geometry foundation model (GFM) such as **VGGT** or **Pi3X** directly to FFBA. Keep the batch dimension for **one scene**. Supply measured 2D tracks `xy[V,P,2]` and a binary mask `visible[V,P]` in the same view order and pixel coordinates as the GFM input.
+Pass the output of a geometric foundation model (GFM) such as **VGGT** or **Pi3X** directly to FFBA. Keep the batch dimension for **one scene**. Supply measured 2D tracks `xy[V,P,2]` and a binary mask `visible[V,P]` in the same view order and pixel coordinates as the GFM input.
 
 ```python
 from ffba import load_checkpoint
@@ -134,54 +132,27 @@ Use the same `--geometry` as in inference. The `projection.all` block compares t
 
 ## Datasets
 
-We built **908,115 sparse reconstruction samples** from 302,705 image sets across seven datasets. Each sample pairs an initial reconstruction with the 2D observations used to refine it.
-
-### One image set, three initializations
-
-Most reconstruction datasets provide images and reference geometry. For refinement, we also need examples of the errors different models make. We run three models on each image set and pair their predictions with a common set of 2D tracks. FFBA learns from reprojection errors without using ground-truth poses.
+Our **multi-GFM dataset** contains **908,115 samples** from **302,705 image sets** across seven datasets. Each sample consists of initial camera poses and intrinsics, sparse 3D points, and their 2D observations.
 
 <p align="center">
-  <a href="assets/samples.png"><img src="assets/samples.png" width="500" alt="The same set of images produces three samples by pairing shared tracks with three different geometry estimates."></a>
+  <a href="assets/samples.png"><img src="assets/samples.png" width="500" alt="Shared multi-view tracks and three different geometry predictions yield three samples from one image set."></a>
 </p>
 
-**Fig. 5. How we build a sample.** One image set gives us three samples, initialized by VGGT, π³, and VGGT-Ω. The RGB pipeline in this repository uses Pi3X for the π³ branch.
+**Fig. 5. One image set, three samples.** We build multi-view tracks once for each set of 2–96 images and pair them with the geometry predicted by VGGT, π³, and VGGT-Ω. The RGB pipeline uses Pi3X for the π³ branch.
 
-We split long sequences into image sets of **2–96 views**. For each set, we build tracks once, independently of the GFMs. Each track links measurements of the same scene point across several images.
-
-[![Features are matched across selected views, verified geometrically and merged into tracks.](assets/tracks.png)](assets/tracks.png)
-
-**Fig. 6. Multi-view track construction.** We extract ALIKED features, select image pairs using temporal proximity and image retrieval, match them with LightGlue, and verify the matches with MAGSAC++ before merging them into tracks.
-
-For each track, we compare two ways to initialize its 3D point: triangulation from the predicted cameras and a confidence-weighted estimate from the point maps. We filter inconsistent observations for each model separately, so the final sets of observations can differ even though the tracks come from the same matches.
-
-The [preparation pipeline](data_preparation/README.md) saves camera poses, intrinsics, sparse 3D points, and 2D observations in [FFBA and COLMAP formats](data_preparation/README.md#step-4-build-initial-geometry).
-
-### Dataset access and splits
-
-The counts below cover the scenes used in our paper. Select a dataset name for its official download or access instructions. The split files contain scene assignments and validation IDs, not images or reconstructions.
-
-**Training, validation, and in-domain testing.** We assign approximately 98% of source scenes to training, 1% to validation, and 1% to testing. All image sets and initializations from a scene stay in the same split.
+We split DL3DV-10K, MVImgNet, and ScanNet++ by **source scene** (about 98% training, 1% validation, 1% testing). We use the other four datasets only for cross-domain testing.
 
 | Dataset | Scenes | Image sets | Samples |
 | --- | ---: | ---: | ---: |
-| [DL3DV-10K](https://github.com/DL3DV-10K/Dataset#download-instructions) | 9,802 | 95,965 | 287,895 |
-| [MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#mvimgnet) | 170,679 | 170,679 | 512,037 |
-| [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/) | 993 | 35,868 | 107,604 |
-| **Total** | **181,474** | **302,512** | **907,536** |
-
-Download the scene splits (JSON.gz): [DL3DV-10K](https://raw.githubusercontent.com/Kylesesa/FFBA/main/configs/splits/dl3dv10k_split.json.gz) · [MVImgNet](https://raw.githubusercontent.com/Kylesesa/FFBA/main/configs/splits/mvimgnet_split.json.gz) · [ScanNet++](https://raw.githubusercontent.com/Kylesesa/FFBA/main/configs/splits/scannetpp_split.json.gz)
-
-**Cross-domain testing only.** These scenes are held out from both training and validation.
-
-| Dataset | Scenes | Image sets | Samples |
-| --- | ---: | ---: | ---: |
+| [DL3DV-10K](https://github.com/DL3DV-10K/Dataset#download-instructions) ([splits](https://raw.githubusercontent.com/Kylesesa/FFBA/main/configs/splits/dl3dv10k_split.json.gz)) | 9,802 | 95,965 | 287,895 |
+| [MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#mvimgnet) ([splits](https://raw.githubusercontent.com/Kylesesa/FFBA/main/configs/splits/mvimgnet_split.json.gz)) | 170,679 | 170,679 | 512,037 |
+| [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/) ([splits](https://raw.githubusercontent.com/Kylesesa/FFBA/main/configs/splits/scannetpp_split.json.gz)) | 993 | 35,868 | 107,604 |
 | [ETH3D](https://www.eth3d.net/datasets) | 25 | 26 | 78 |
 | [LLFF](https://github.com/bmild/nerf#replicating-the-paper-results) | 8 | 8 | 24 |
 | [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) | 9 | 55 | 165 |
 | [Tanks and Temples](https://www.tanksandtemples.org/download/) | 7 | 104 | 312 |
-| **Total** | **49** | **193** | **579** |
 
-**Preparing the data.** Once you have the images, follow the [data preparation guide](data_preparation/README.md). To reuse our splits, set `--scene-key` to the source scene ID in the [split file](configs/splits/), then pass that file to `build_manifest` with `--splits`.
+Follow the dataset links to obtain the images, then use our [preparation guide](data_preparation/README.md) and scene splits to build samples. We will seek permission from the dataset owners before considering a release of the full training data, including the precomputed sparse reconstructions.
 
 ## Training
 
@@ -198,12 +169,26 @@ The FFBA code, pretrained weights, and scene splits are for **non-commercial res
 
 ## Acknowledgements
 
-We thank the authors of [GASfM](https://github.com/lucasbrynte/gasfm), [VGGT](https://github.com/facebookresearch/vggt), [VGGT-Ω](https://github.com/facebookresearch/vggt-omega), [Pi3](https://github.com/yyfz/Pi3), [LightGlue / ALIKED](https://github.com/cvg/LightGlue), and [PyTorch3D](https://github.com/facebookresearch/pytorch3d) for sharing their work.
+We thank the teams behind the seven [datasets](#datasets) and the following projects for sharing their work:
 
-## Release note and contact
+- **Graph design:** [GASfM](https://github.com/lucasbrynte/gasfm), [GAT](https://github.com/PetarV-/GAT), and [GATv2](https://github.com/tech-srl/how_attentive_are_gats).
+- **Initial geometry:** [VGGT](https://github.com/facebookresearch/vggt), [π³ and Pi3X](https://github.com/yyfz/Pi3), and [VGGT-Ω](https://github.com/facebookresearch/vggt-omega).
+- **Multi-view tracks:** [ALIKED](https://github.com/Shiaoming/ALIKED), [LightGlue](https://github.com/cvg/LightGlue), [MAGSAC++](https://github.com/danini/magsac), and [track merging by Moulon and Monasse](https://github.com/openMVG/openMVG/blob/develop/docs/sphinx/rst/openMVG/tracks/tracks.rst).
+- **Baselines:** classical BA in [COLMAP / PyCOLMAP](https://github.com/colmap/colmap) and [EPO](https://github.com/mattiadurso/EPO).
+- **Additional experiments:** [MapAnything](https://github.com/facebookresearch/map-anything) and [DA3-Large](https://github.com/ByteDance-Seed/Depth-Anything-3) for unseen initializations, and [SALAD](https://github.com/serizba/salad) for image retrieval.
+- **Implementation:** [PyTorch](https://github.com/pytorch/pytorch), [PyTorch3D](https://github.com/facebookresearch/pytorch3d), and [OpenCV](https://github.com/opencv/opencv).
 
-OpenAI Codex helped us organize and release this code. We also used Codex to create the demos from our existing model weights and geometric reconstruction results.
+<details>
+<summary>Related work cited in the paper</summary>
 
-For now, we provide the data preparation code and scene splits. We will contact the dataset owners as soon as possible and will only consider releasing the full training data, including precomputed sparse reconstructions, once we have their permission.
+- **Geometry and bundle adjustment:** [Multiple View Geometry](https://robots.ox.ac.uk/~vgg/hzbook/) and [Bundle Adjustment — A Modern Synthesis](https://doi.org/10.1007/3-540-44480-7_21).
+- **Feed-forward reconstruction:** [DUSt3R](https://github.com/naver/dust3r), [MASt3R](https://github.com/naver/mast3r), [Fast3R](https://github.com/facebookresearch/fast3r), and [CUT3R](https://github.com/CUT3R/CUT3R).
+- **Structure from motion:** [Photo Tourism](https://phototour.cs.washington.edu/), [GLOMAP](https://github.com/colmap/glomap), [GLUEMAP](https://github.com/colmap/gluemap), [VGGSfM](https://github.com/facebookresearch/vggsfm), [PixSfM](https://github.com/cvg/pixel-perfect-sfm), and [MASt3R-SfM](https://arxiv.org/abs/2409.19152).
+- **Bundle adjustment and refinement:** [RootBA](https://github.com/NikolausDemmel/rootba), [Power BA](https://arxiv.org/abs/2204.12834), [Matrix-Free Shared Intrinsics BA](https://doi.org/10.1109/CVPR52734.2025.02516), [BA-Net](https://arxiv.org/abs/1806.04807), [DROID-SLAM](https://github.com/princeton-vl/DROID-SLAM), and [GGPT](https://github.com/ChenYutongTHU/GGPT).
+- **Training and evaluation:** [Kendall and Gal’s work on uncertainty](https://arxiv.org/abs/1703.04977), [AdamW](https://arxiv.org/abs/1711.05101), [Umeyama alignment](https://doi.org/10.1109/34.88573), [trajectory metrics](https://jsturm.de/publications/data/sturm12iros.pdf), and [SuperGlue](https://github.com/magicleap/SuperGluePretrainedNetwork).
 
-Questions or feedback? Please [open an issue](https://github.com/Kylesesa/FFBA/issues) or email [Kaicheng Xu](mailto:Kylesesa@gmail.com).
+</details>
+
+We used OpenAI Codex to organize the code for release and visualize reconstructions from our trained FFBA model.
+
+**Contact:** [GitHub Issues](https://github.com/Kylesesa/FFBA/issues) · [Kylesesa@gmail.com](mailto:Kylesesa@gmail.com)
