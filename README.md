@@ -26,24 +26,16 @@
 ---
 
 <p align="center">
-  <a href="assets/refinement.webp"><img src="assets/refinement.webp" width="100%" alt="Side view of a mat showing two layers of sparse points before FFBA and a single thin band afterward."></a>
+  <a href="assets/comparison.webp"><img src="assets/comparison.webp" width="100%" alt="Left: sparse points on a mat before and after FFBA. Right: two stereo reconstructions of a painting compared with a reference scan."></a>
 </p>
 
-**Fig. 2. Sparse geometry on [MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license).** The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA.
-
----
-
-<p align="center">
-  <a href="assets/mvs.webp"><img src="assets/mvs.webp" width="100%" alt="Two multi-view stereo reconstructions of a painting alongside the reference scan."></a>
-</p>
-
-**Fig. 3. Multi-view stereo on [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/).** We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
+**Fig. 2. Sparse geometry and multi-view stereo.** [**Left**](assets/refinement.webp) ([MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license)): The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA. [**Right**](assets/mvs.webp) ([ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/)): We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
 
 ## Framework
 
 [![The FFBA network takes initial cameras, sparse points and fixed 2D tracks and updates the geometry through a sequence of graph layers.](assets/overview.png)](assets/overview.png)
 
-**Fig. 4. FFBA framework.** At inference, the network takes initial cameras, sparse 3D points, and 2D tracks. The loss and backpropagation paths are used only during training.
+**Fig. 3. FFBA framework.** At inference, the network takes initial cameras, sparse 3D points, and 2D tracks. The loss and backpropagation paths are used only during training.
 
 Our [geometry-conditioned graph network (GCGN)](ffba/model.py) adopts the heterogeneous graph structure of [GASfM](https://github.com/lucasbrynte/gasfm). Each observation node links a camera to a 3D point. A global node gathers information across the scene.
 
@@ -136,7 +128,7 @@ Our **multi-GFM dataset** contains **908,115 samples** from **302,705 image sets
   <a href="assets/samples.png"><img src="assets/samples.png" width="500" alt="Shared multi-view tracks and three different geometry predictions yield three samples from one image set."></a>
 </p>
 
-**Fig. 5. One image set, three samples.** We build multi-view tracks once for each set of 2–96 images and pair them with the geometry predicted by VGGT, π³, and VGGT-Ω. The RGB pipeline uses Pi3X for the π³ branch.
+**Fig. 4. One image set, three samples.** We build multi-view tracks once for each set of 2–96 images and pair them with the geometry predicted by VGGT, π³, and VGGT-Ω. The RGB pipeline uses Pi3X for the π³ branch.
 
 We split DL3DV-10K, MVImgNet, and ScanNet++ by **source scene** (about 98% training, 1% validation, 1% testing). We use the other four datasets only for cross-domain testing.
 
