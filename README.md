@@ -18,11 +18,9 @@
 </p>
 
 <p align="center">
-  <a href="assets/scenes.webp">
-    <picture>
-      <source type="image/avif" srcset="assets/scenes.avif">
-      <img src="assets/scenes.webp" width="100%" alt="VGGT camera trajectories and pose errors before and after FFBA on Meetingroom and Caterpillar.">
-    </picture>
+  <a href="https://cdn.jsdelivr.net/gh/Kylesesa/FFBA@main/assets/scenes.mp4">
+    <img src="assets/scenes.webp" width="100%" alt="VGGT camera trajectories and pose errors before and after FFBA on Meetingroom and Caterpillar."><br>
+    <strong>▶ Play video</strong> · 15 s · MP4
   </a>
 </p>
 
@@ -31,15 +29,13 @@
 ---
 
 <p align="center">
-  <a href="assets/comparison.webp">
-    <picture>
-      <source type="image/avif" srcset="assets/comparison.avif">
-      <img src="assets/comparison.webp" width="100%" alt="Left: sparse points on a mat before and after FFBA. Right: two stereo reconstructions of a painting compared with a reference scan.">
-    </picture>
+  <a href="https://cdn.jsdelivr.net/gh/Kylesesa/FFBA@main/assets/comparison.mp4">
+    <img src="assets/comparison.webp" width="100%" alt="Left: sparse points on a mat before and after FFBA. Right: two stereo reconstructions of a painting compared with a reference scan."><br>
+    <strong>▶ Play video</strong> · 8 s · MP4
   </a>
 </p>
 
-**Fig. 2. Sparse geometry and multi-view stereo.** [**Left**](assets/refinement.webp) ([MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license)): The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA. [**Right**](assets/mvs.webp) ([ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/)): We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
+**Fig. 2. Sparse geometry and multi-view stereo.** [**Left**](https://cdn.jsdelivr.net/gh/Kylesesa/FFBA@main/assets/refinement.mp4) ([MVImgNet](https://github.com/GAP-LAB-CUHK-SZ/MVImgNet#license)): The same 175 points on the mat form two layers with VGGT-Ω and one thin band after FFBA. [**Right**](https://cdn.jsdelivr.net/gh/Kylesesa/FFBA@main/assets/mvs.mp4) ([ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/)): We reconstruct the painting from the same eight images using VGGT cameras before and after FFBA.
 
 ## Framework
 
